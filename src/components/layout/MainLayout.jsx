@@ -1,0 +1,34 @@
+
+  import React from 'react';
+  import Navbar from '@/components/layout/Navbar';
+  import Footer from '@/components/layout/Footer';
+  import { Toaster } from "@/components/ui/toaster";
+  import { Outlet } from 'react-router-dom';
+  import { motion, AnimatePresence } from 'framer-motion';
+  import { useLocation } from 'react-router-dom';
+
+  const MainLayout = () => {
+    const location = useLocation();
+    return (
+      <div className="flex flex-col min-h-screen bg-brand-background dark:bg-slate-900">
+        <Navbar />
+        <AnimatePresence mode="wait">
+          <motion.main
+            key={location.pathname}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="flex-grow"
+          >
+            <Outlet />
+          </motion.main>
+        </AnimatePresence>
+        <Footer />
+        <Toaster />
+      </div>
+    );
+  };
+
+  export default MainLayout;
+  

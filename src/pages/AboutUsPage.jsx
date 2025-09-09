@@ -43,6 +43,11 @@ const coreValues = [
       "We prioritize the well-being of others through dedicated, community-centric initiatives.",
   },
   {
+    title: "Excellence",
+    description:
+      "We pursue quality, innovation, and continuous improvement in every program we deliver.",
+  },
+  {
     title: "Sustainability",
     description:
       "We commit to long-term impact by building solutions that are locally grounded and environmentally conscious.",
@@ -50,11 +55,10 @@ const coreValues = [
 ];
 
 const teamMembers = [
-  { name: "George Tomes", image: "/images/9.jpg" },
-  { name: "Vejay George", image: "/images/10.jpg" },
-  { name: "Aradhana Singh", image: "/images/8.jpg" },
-  { name: "Arjun", image: "/images/1.jpg" },
-  { name: "Mohini", image: "/images/2.jpg" },
+  { name: "George Tomes", image: "/images/team/3.webp" },
+  { name: "Aradhana Singh", image: "/images/team/1.webp" },
+  { name: "Arjun", image: "/images/team/2.webp" },
+  { name: "Mohini", image: "/images/team/4.webp" },
 ];
 
 const AboutUsPage = () => {
@@ -97,27 +101,22 @@ const AboutUsPage = () => {
             <h2 className="text-3xl font-semibold text-brand-blue dark:text-brand-gold mb-4">
               Our Foundation
             </h2>
-            <p>
-              The MGM Foundation is a registered public charitable organization
-              dedicated to community development, education, and social
-              upliftment. With a strong commitment to human dignity, compassion,
-              and inclusive growth, the Trust undertakes initiatives aimed at
-              improving the quality of life for underserved and marginalized
-              communities.
-            </p>
-            <p>
-              The organization is actively involved in running educational
-              programs, skill-building workshops, healthcare outreach, care
-              taking of the elderly, slum developments and various welfare
-              activities. Through its grassroots engagement and people-centered
-              approach, the Trust seeks to foster empowerment, promote ethical
-              values, and build a more equitable society.
-            </p>
-            <p>
-              With a deep sense of responsibility towards societal
-              transformation, the Trust operates with transparency,
-              accountability, and a vision for sustainable impact across diverse
-              regions.
+            <p align="justify">
+              The Monotheist Gospel Mission Trust is a registered public
+              charitable organization dedicated to community development,
+              education, and social upliftment. With a strong commitment to
+              human dignity, compassion, and inclusive growth, the Trust
+              undertakes initiatives aimed at improving the quality of life for
+              underserved and marginalized communities. The organization is
+              actively involved in running educational programs, skill-building
+              workshops, healthcare outreach, care taking of the elderly, slum
+              developments and various welfare activities. Through its
+              grassroots engagement and people-centered approach, the Trust
+              seeks to foster empowerment, promote ethical values, and build a
+              more equitable society. With a deep sense of responsibility
+              towards societal transformation, the Trust operates with
+              transparency, accountability, and a vision for sustainable impact
+              across diverse regions.
             </p>
           </motion.div>
         </motion.section>
@@ -201,7 +200,7 @@ const AboutUsPage = () => {
             variants={fadeInUp}
             className="text-3xl md:text-4xl font-bold text-brand-blue-dark dark:text-brand-gold-light mb-8"
           >
-            Meet Our Team
+            Members of the trust
           </motion.h2>
           <motion.p
             variants={fadeInUp}
@@ -211,7 +210,7 @@ const AboutUsPage = () => {
             mission. Their unwavering commitment and servant hearts drive our
             efforts to make a positive impact.
           </motion.p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {teamMembers.map((member, index) => (
               <motion.div
                 key={index}

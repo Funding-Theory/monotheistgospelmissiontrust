@@ -68,7 +68,7 @@ const HomePage = () => {
               stiffness: 120,
             }}
           >
-            Welcome to Our Gospel Mission
+            Welcome to MGM Foundation
           </motion.h1>
           <motion.p
             className="text-lg md:text-2xl mb-8 max-w-3xl mx-auto"
@@ -281,7 +281,7 @@ const HomePage = () => {
       </section>
 
       {/* Newsletter Signup Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-r from-brand-blue-light to-brand-gold-light">
+      {/* <section className="py-16 md:py-24 bg-gradient-to-r from-brand-blue-light to-brand-gold-light">
         <div className="container mx-auto px-6 text-center">
           <motion.h2
             variants={fadeInUp}
@@ -328,7 +328,7 @@ const HomePage = () => {
             </Button>
           </motion.form>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 };

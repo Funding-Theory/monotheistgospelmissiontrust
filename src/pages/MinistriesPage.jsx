@@ -1,66 +1,85 @@
 import React from "react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
-import { motion } from "framer-motion";
-import { Users, BookOpen, Heart, Globe, Music, Coffee } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const ministries = [
-  {
-    icon: <Users className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
-    title: "📚 Education for All",
-    image: "/images/3.jpg",
-    description:
-      "We work to bridge learning gaps by supporting underprivileged children through tuition centers, school enrollment drives, and access to learning resources.",
-  },
+import { motion } from "framer-motion";
+import {
+  Users,
+  BookOpen,
+  HeartPulse,
+  Sprout,
+  Wrench,
+  PawPrint,
+  BadgeCheck,
+} from "lucide-react";
+
+const causesData = [
   {
     icon: (
       <BookOpen className="h-10 w-10 text-brand-blue dark:text-brand-gold" />
     ),
-    title: "🏥 Community Health & Wellness",
-    description:
-      "Through health camps, awareness programs, and elder care initiatives, we aim to improve access to basic healthcare and preventive education.",
-    image: "/images/4.jpg",
-  },
-  {
-    icon: <Heart className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
-    title: "🧵 Skill Development & Livelihoods",
-    image: "/images/4.jpg",
-    description:
-      "We empower youth and women with training in vocational skills, digital literacy, and entrepreneurship—helping them build independent, sustainable futures.",
-  },
-  {
-    icon: <Globe className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
-    title: "🏘️ Urban Slum Development",
-    description:
-      "We support marginalized families living in slum areas with housing assistance, sanitation efforts, and infrastructure advocacy.",
+    title: "Education for All",
     image: "/images/3.jpg",
+    whatWeDo:
+      "We bridge learning gaps for children and youth in underserved areas through free classes, literacy drives, and career guidance.",
+    impact:
+      "Hundreds of children have gained the confidence and skills to pursue higher education or vocational careers.",
+    whyItMatters:
+      "Education is not charity—it’s a right, and the foundation for breaking the cycle of poverty.",
   },
   {
-    icon: <Music className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
-    title: "👵 Care for the Elderly",
+    icon: (
+      <HeartPulse className="h-10 w-10 text-brand-blue dark:text-brand-gold" />
+    ),
+    title: "Health & Wellness",
     image: "/images/4.jpg",
-    description:
-      "We provide emotional, medical, and social support to senior citizens, many of whom are abandoned or neglected, ensuring they age with dignity.",
+    whatWeDo:
+      "We organize medical camps, preventive care workshops, and health awareness drives, ensuring access to basic healthcare for all.",
+    impact:
+      "350+ health camps benefiting thousands in slum communities and rural pockets.",
+    whyItMatters:
+      "Healthy individuals are the building blocks of healthy communities.",
   },
   {
-    icon: <Coffee className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
-    title: "🌱 Environment & Sustainability",
-    image: "/images/4.jpg",
-    description:
-      "We promote clean living, tree plantations, and community-led waste management efforts—because social change must include environmental care.",
-    image: "/images/13.jpg",
+    icon: <Wrench className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
+    title: "Skill Development & Livelihoods",
+    image: "/images/14.jpg",
+    whatWeDo:
+      "We provide vocational training for youth and women, from tailoring and handicrafts to computer skills and small business mentoring.",
+    impact:
+      "Over 200 women and young adults have secured sustainable livelihoods.",
+    whyItMatters:
+      "Empowering people with skills creates independence and dignity.",
   },
   {
-    icon: <Coffee className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
-    title: "🐾 Animal Welfare",
-    description:
-      "We extend our compassion to voiceless beings by caring for stray animals, supporting rescue and rehabilitation, and promoting awareness around kindness and responsible pet care.",
+    icon: <Users className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
+    title: "Elder Care & Dignity",
+    image: "/images/15.jpg",
+    whatWeDo:
+      "We offer shelter, meals, healthcare, and companionship to abandoned and neglected elders.",
+    impact: "300+ elders supported with dignity, love, and care.",
+    whyItMatters: "A society is measured by how it treats its most vulnerable.",
+  },
+  {
+    icon: (
+      <PawPrint className="h-10 w-10 text-brand-blue dark:text-brand-gold" />
+    ),
+    title: "Animal Welfare",
+    image: "/images/16.jpg",
+    whatWeDo:
+      "We rescue and rehabilitate stray, abandoned, and injured animals, extending our compassion to all voiceless beings.",
+    impact: "100+ animals treated, rehomed, or cared for.",
+    whyItMatters: "Compassion extends to all living beings.",
+  },
+  {
+    icon: <Sprout className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
+    title: "Environment & Sustainability",
     image: "/images/13.jpg",
+    whatWeDo:
+      "We run clean-up drives, tree plantations, and awareness campaigns for environmental protection.",
+    impact:
+      "Hundreds of trees planted and multiple community clean-up drives conducted.",
+    whyItMatters:
+      "A clean, green environment benefits both people and wildlife.",
   },
 ];
 
@@ -91,16 +110,16 @@ const MinistriesPage = () => {
             Our Causes
           </h1>
           <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-3xl mx-auto">
-            At Monotheist Gospel Mission Trust, we are committed to addressing
-            the real and urgent needs of our communities. Our work spans a wide
-            range of social issues, all driven by the belief that every human
-            being deserves dignity, opportunity, and support.
+            At MGM Trust, we focus on practical, people-driven solutions that
+            address the root causes of poverty, neglect, and social inequality.
+            Each program is designed to be inclusive, sustainable, and
+            community-led so that real change lasts.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {ministries.map((ministry, index) => (
-            <motion.custom
+          {causesData.map((cause, index) => (
+            <motion.div
               key={index}
               custom={index}
               variants={cardVariants}
@@ -112,27 +131,48 @@ const MinistriesPage = () => {
               <Card className="flex flex-col h-full bg-white dark:bg-slate-800 shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-1 overflow-hidden group">
                 <div className="relative h-48 overflow-hidden">
                   <img
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    alt={ministry.title}
-                    src={ministry.image}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    alt={cause.title}
+                    src={cause.image}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                  <div className="absolute top-4 left-4 p-3 bg-white/80 dark:bg-slate-700/80 rounded-full shadow-md">
-                    {ministry.icon}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                  <div className="absolute top-4 left-4 p-3 bg-white/90 dark:bg-slate-900/80 backdrop-blur-sm rounded-full shadow-md">
+                    {cause.icon}
                   </div>
                 </div>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-2xl text-brand-blue-dark dark:text-brand-gold group-hover:text-primary transition-colors">
-                    {ministry.title}
+                    {cause.title}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="flex-grow">
-                  <CardDescription className="text-gray-600 dark:text-gray-300 mb-3">
-                    {ministry.description}
-                  </CardDescription>
+                <CardContent className="flex-grow flex flex-col p-6">
+                  {/* What We Do */}
+                  <p className="text-gray-600 dark:text-gray-300 mb-4">
+                    {cause.whatWeDo}
+                  </p>
+
+                  {/* Impact Section */}
+                  <div className="my-4 p-3 bg-brand-gold-light/20 dark:bg-brand-gold/10 rounded-lg flex items-start space-x-3">
+                    <BadgeCheck className="h-5 w-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-1" />
+                    <div>
+                      <h4 className="font-semibold text-sm text-brand-blue-dark dark:text-gray-200">
+                        Our Impact
+                      </h4>
+                      <p className="font-medium text-brand-blue dark:text-brand-gold-light text-base">
+                        {cause.impact}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Why It Matters Section */}
+                  <div className="mt-auto pt-4 border-t border-gray-200 dark:border-slate-700">
+                    <p className="text-sm italic text-gray-500 dark:text-gray-400">
+                      "{cause.whyItMatters}"
+                    </p>
+                  </div>
                 </CardContent>
               </Card>
-            </motion.custom>
+            </motion.div>
           ))}
         </div>
       </div>

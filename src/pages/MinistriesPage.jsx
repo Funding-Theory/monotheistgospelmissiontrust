@@ -1,6 +1,5 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
 import { motion } from "framer-motion";
 import {
   Users,
@@ -18,7 +17,7 @@ const causesData = [
       <BookOpen className="h-10 w-10 text-brand-blue dark:text-brand-gold" />
     ),
     title: "Education for All",
-    image: "/images/3.jpg",
+    image: "/images/cause/6.webp",
     whatWeDo:
       "We bridge learning gaps for children and youth in underserved areas through free classes, literacy drives, and career guidance.",
     impact:
@@ -31,7 +30,8 @@ const causesData = [
       <HeartPulse className="h-10 w-10 text-brand-blue dark:text-brand-gold" />
     ),
     title: "Health & Wellness",
-    image: "/images/4.jpg",
+    image: "/images/cause/1.webp",
+    // No imagePosition is set, so it will default to 'object-center'
     whatWeDo:
       "We organize medical camps, preventive care workshops, and health awareness drives, ensuring access to basic healthcare for all.",
     impact:
@@ -42,7 +42,7 @@ const causesData = [
   {
     icon: <Wrench className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
     title: "Skill Development & Livelihoods",
-    image: "/images/14.jpg",
+    image: "/images/cause/27.webp",
     whatWeDo:
       "We provide vocational training for youth and women, from tailoring and handicrafts to computer skills and small business mentoring.",
     impact:
@@ -53,7 +53,7 @@ const causesData = [
   {
     icon: <Users className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
     title: "Elder Care & Dignity",
-    image: "/images/15.jpg",
+    image: "/images/cause/21.webp",
     whatWeDo:
       "We offer shelter, meals, healthcare, and companionship to abandoned and neglected elders.",
     impact: "300+ elders supported with dignity, love, and care.",
@@ -64,7 +64,9 @@ const causesData = [
       <PawPrint className="h-10 w-10 text-brand-blue dark:text-brand-gold" />
     ),
     title: "Animal Welfare",
-    image: "/images/16.jpg",
+    imagePosition: "object-[0%_35%]", // Focus on faces at the top
+    image: "/images/cause/4.webp",
+    // No imagePosition is set, so it will default to 'object-center'
     whatWeDo:
       "We rescue and rehabilitate stray, abandoned, and injured animals, extending our compassion to all voiceless beings.",
     impact: "100+ animals treated, rehomed, or cared for.",
@@ -73,7 +75,8 @@ const causesData = [
   {
     icon: <Sprout className="h-10 w-10 text-brand-blue dark:text-brand-gold" />,
     title: "Environment & Sustainability",
-    image: "/images/13.jpg",
+    image: "/images/cause/2.webp",
+    imagePosition: "object-[0%_20%]", // Manually set to focus on the bottom of the image
     whatWeDo:
       "We run clean-up drives, tree plantations, and awareness campaigns for environmental protection.",
     impact:
@@ -131,7 +134,12 @@ const MinistriesPage = () => {
               <Card className="flex flex-col h-full bg-white dark:bg-slate-800 shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-1 overflow-hidden group">
                 <div className="relative h-48 overflow-hidden">
                   <img
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    // ✨ UPDATED LINE ✨
+                    // Dynamically sets the object-position class based on the 'imagePosition' property.
+                    // Defaults to 'object-center' if no position is specified.
+                    className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 ${
+                      cause.imagePosition ?? "object-center"
+                    }`}
                     alt={cause.title}
                     src={cause.image}
                   />

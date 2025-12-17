@@ -242,7 +242,7 @@ const AboutUsPage = () => {
 
                   {/* Content Card */}
                   <div
-                    className={`w-full p-6 ml-16 md:ml-0 rounded-lg shadow-lg bg-white dark:bg-slate-800 ${
+                    className={`w-full p-6 ml-16 md:ml-0 rounded-lg border-2 bg-white dark:bg-slate-800 ${
                       index % 2 === 0
                         ? "md:ml-auto md:mr-16"
                         : "md:mr-auto md:ml-16"
@@ -341,7 +341,7 @@ const AboutUsPage = () => {
               <motion.div
                 key={index}
                 variants={fadeInUp}
-                className="p-6 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col items-center"
+                className="p-6 bg-white dark:bg-slate-800 rounded-lg border-2 duration-300 flex flex-col items-center"
               >
                 <h4 className="text-xl font-semibold text-brand-blue dark:text-brand-gold mb-2">
                   {value.title}

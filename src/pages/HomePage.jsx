@@ -97,7 +97,7 @@ const HomePage = () => {
               asChild
             >
               <Link to="/about">
-                Learn More <ArrowRight className="ml-2 h-5 w-5" />
+                Join Us <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
           </motion.div>
@@ -154,7 +154,7 @@ const HomePage = () => {
             className="grid md:grid-cols-3 gap-8"
           >
             <motion.div variants={fadeInUp}>
-              <Card className="text-center hover:shadow-2xl transition-shadow duration-300 bg-white dark:bg-slate-700">
+              <Card className="text-center  duration-300 bg-white dark:bg-slate-700">
                 <CardHeader>
                   <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-brand-gold to-brand-gold-light text-white mb-4">
                     <Heart size={32} />
@@ -172,7 +172,7 @@ const HomePage = () => {
               </Card>
             </motion.div>
             <motion.div variants={fadeInUp}>
-              <Card className="text-center hover:shadow-2xl transition-shadow duration-300 bg-white dark:bg-slate-700">
+              <Card className="text-center duration-300 bg-white dark:bg-slate-700">
                 <CardHeader>
                   <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-brand-blue to-brand-blue-light text-white mb-4">
                     <Users size={32} />
@@ -190,7 +190,7 @@ const HomePage = () => {
               </Card>
             </motion.div>
             <motion.div variants={fadeInUp}>
-              <Card className="text-center hover:shadow-2xl transition-shadow duration-300 bg-white dark:bg-slate-700">
+              <Card className="text-center duration-300 bg-white dark:bg-slate-700">
                 <CardHeader>
                   <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-green-500 to-green-400 text-white mb-4">
                     <MessageCircle size={32} />

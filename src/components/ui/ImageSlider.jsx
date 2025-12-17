@@ -3,46 +3,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const images = [
-  "images/home_banner/1.webp",
-  "images/home_banner/2.webp",
-  "images/home_banner/3.webp",
-  "images/home_banner/4.webp",
-  "images/home_banner/5.webp",
-  "images/home_banner/6.webp",
-  "images/home_banner/7.webp",
-  "images/home_banner/8.webp",
-  "images/home_banner/9.webp",
-  "images/home_banner/10.webp",
-  "images/home_banner/11.webp",
-  "images/home_banner/12.webp",
-  "images/home_banner/13.webp",
-  "images/home_banner/14.webp",
-  "images/home_banner/15.webp",
-  "images/home_banner/16.webp",
-  "images/home_banner/17.webp",
-  "images/home_banner/18.webp",
-  "images/home_banner/19.webp",
-  "images/home_banner/20.webp",
-  "images/home_banner/21.webp",
-  "images/home_banner/22.webp",
-  "images/home_banner/23.webp",
-  "images/home_banner/24.webp",
-  "images/home_banner/25.webp",
-  "images/home_banner/26.webp",
-  "images/home_banner/27.webp",
-  "images/home_banner/28.webp",
-  "images/home_banner/29.webp",
-  "images/home_banner/30.webp",
-  "images/home_banner/31.webp",
-  "images/home_banner/32.webp",
-  "images/home_banner/33.webp",
-  "images/home_banner/34.webp",
-  "images/home_banner/35.webp",
-  "images/home_banner/36.webp",
-  "images/home_banner/37.webp",
-  "images/home_banner/38.webp",
-];
+const images = ["images/banner/banner_1.webp", "images/banner/banner_2.webp"];
 
 export function ImageSlider() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [Autoplay()]);

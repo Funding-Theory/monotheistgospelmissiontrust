@@ -11,7 +11,7 @@ const navLinks = [
   { to: "/join-us", text: "Join Us" },
   { to: "/gallery", text: "Gallery" },
   { to: "/contact", text: "Contact Us" },
-  { to: "/church", text: "Church" },
+  // { to: "/church", text: "Church" },
 ];
 
 const Navbar = () => {

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Target,
@@ -30,8 +30,7 @@ const stagger = {
   },
 };
 
-// ✨ UPDATED JOURNEY DATA ✨
-// ✨ JOURNEY DATA UPDATED WITH ICONS ✨
+// ✨ JOURNEY DATA ✨
 const journey = [
   {
     year: "2008",
@@ -89,7 +88,7 @@ const journey = [
     year: "2024",
     icon: <BarChart size={28} />,
     title: "Impact in Action",
-    type: "impact", // Special type for custom rendering
+    type: "impact",
     details: [
       { stat: "5,000+", label: "Trees Planted", icon: <Sprout size={24} /> },
       { stat: "500+", label: "Women Trained", icon: <Wrench size={24} /> },
@@ -108,7 +107,6 @@ const journey = [
 ];
 
 const coreValues = [
-  // ... (Your coreValues data remains unchanged)
   {
     title: "Compassion",
     description:
@@ -141,14 +139,44 @@ const coreValues = [
 ];
 
 const teamMembers = [
-  // ... (Your teamMembers data remains unchanged)
-  { name: "George Tomes", image: "/images/team/3.webp" },
-  { name: "Aradhana Singh", image: "/images/team/1.webp" },
-  { name: "Arjun", image: "/images/team/2.webp" },
-  { name: "Mohini", image: "/images/team/4.webp" },
+  {
+    name: "George Tomes",
+    image: "/images/team/3.webp",
+    designation: "Founder",
+    bio: "Founder, advocate, and social activist, Pastor George Tomes has been serving the community for over two decades. Known for his heart of gold, he has dedicated his life to helping the old, the unsupported, and the forgotten. His love for children and his passion for justice make him not just a leader but a true servant of humanity.",
+  },
+  {
+    name: "Aradhana Singh",
+    image: "/images/team/1.webp",
+    designation: "Secretary",
+    bio: "Aradhana represents the voice and vision of today’s youth in service. Passionate about organising and empowering others, she brings focus, dedication, and a caring touch to her work. Her blend of leadership and humility inspires teamwork, purpose, and faith-driven action within the community.",
+  },
+  {
+    name: "Arjun",
+    image: "/images/team/2.webp",
+    designation: "Joint Secretary",
+    bio: "A young and dynamic voice among today’s generation, Arjun stands for faith, action, and purpose. With a genuine desire to serve and learn, he bridges the gap between tradition and modern life. His energy, creativity, and empathy reflect a heart set on making a difference.",
+  },
+  {
+    name: "Mohini",
+    image: "/images/team/4.webp",
+    designation: "Treasurer",
+    bio: "Mohini brings warmth, faith, and an open heart to everything she does. Deeply connected with the community, she encourages others—especially the youth—to live with compassion and courage. Her steady presence and cheerful spirit make her a source of strength and positivity wherever she goes.",
+  },
 ];
 
 const AboutUsPage = () => {
+  // --- ADDED STATE FOR CARD EXPANSION ---
+  const [expandedIndex, setExpandedIndex] = useState(null);
+
+  const handleToggle = (index) => {
+    if (expandedIndex === index) {
+      setExpandedIndex(null); // Collapse
+    } else {
+      setExpandedIndex(index); // Expand
+    }
+  };
+
   return (
     <div className="bg-brand-background dark:bg-slate-900 text-brand-text dark:text-gray-200 py-12 md:py-20">
       <div className="container mx-auto px-6">
@@ -201,93 +229,122 @@ const AboutUsPage = () => {
           </motion.div>
         </motion.section>
 
-        {/* ✨ UPDATED: Our Journey Timeline Section ✨ */}
-        <motion.section
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-          variants={stagger}
-          className="mb-24"
-        >
-          <motion.div variants={fadeInUp} className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-brand-blue-dark dark:text-brand-gold-light mb-4">
+        {/* Journey Timeline Section */}
+        {/* ✨ IMPROVED: Our Journey Timeline Section ✨ */}
+        <div className="mb-24 overflow-hidden">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-20"
+          >
+            <h2 className="text-3xl md:text-5xl font-bold text-brand-blue-dark dark:text-brand-gold-light mb-6">
               Our Journey
             </h2>
-            <p className="text-lg text-gray-700 dark:text-gray-300 max-w-3xl mx-auto mb-2">
+            <p className="text-lg text-gray-700 dark:text-gray-300 max-w-3xl mx-auto">
               From a patch of land under a simple shamiana to a registered
-              public trust impacting thousands of lives — our story is one of
-              persistence, compassion, and community power.
-            </p>
-            <p className="text-md text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Each milestone below is more than a date; it’s a step forward in
-              our mission to create a world where no one is left behind.
+              public trust impacting thousands of lives.
             </p>
           </motion.div>
 
-          <div className="relative max-w-4xl mx-auto">
-            {/* The vertical line */}
-            <div className="absolute left-6 md:left-1/2 w-0.5 h-full bg-brand-blue/30 dark:bg-brand-gold/30 transform -translate-x-1/2"></div>
+          <div className="relative max-w-6xl mx-auto px-4">
+            {/* The Central Gradient Line (Hidden on mobile, visible on lg) */}
+            <div className="absolute left-8 lg:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-brand-blue via-brand-blue-light to-brand-gold dark:from-brand-blue-dark dark:to-brand-gold transform lg:-translate-x-1/2 rounded-full opacity-30 lg:opacity-100"></div>
 
-            {journey.map((item, index) => (
-              <motion.div
-                key={index}
-                variants={fadeInUp}
-                className="relative mb-12"
-              >
-                <div className="flex items-center">
-                  {/* Icon dot on the timeline */}
-                  <div className="absolute left-6 md:left-1/2 w-12 h-12 bg-white dark:bg-slate-800 border-2 border-brand-blue/50 dark:border-brand-gold/50 rounded-full transform -translate-x-1/2 z-10 flex items-center justify-center text-brand-blue dark:text-brand-gold">
-                    {item.icon}
-                  </div>
+            <div className="space-y-12 lg:space-y-0">
+              {journey.map((item, index) => {
+                const isEven = index % 2 === 0;
 
-                  {/* Content Card */}
-                  <div
-                    className={`w-full p-6 ml-16 md:ml-0 rounded-lg border-2 bg-white dark:bg-slate-800 ${
-                      index % 2 === 0
-                        ? "md:ml-auto md:mr-16"
-                        : "md:mr-auto md:ml-16"
-                    } md:w-[calc(50%-4rem)]`}
+                return (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, x: isEven ? -50 : 50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 0.7, type: "spring", bounce: 0.3 }}
+                    className={`relative flex items-center lg:justify-between ${
+                      isEven ? "lg:flex-row-reverse" : "lg:flex-row"
+                    }`}
                   >
-                    <span className="font-bold text-lg text-brand-blue dark:text-brand-gold">
-                      {item.year}
-                    </span>
-                    <h3 className="text-xl font-semibold text-brand-blue-dark dark:text-brand-gold-light mt-1 mb-3">
-                      {item.title}
-                    </h3>
+                    {/* SPACER for Desktop Alignment */}
+                    <div className="hidden lg:block"></div>
 
-                    {/* Conditional Rendering for Card Content */}
-                    {item.type === "impact" ? (
-                      <div className="grid grid-cols-2 gap-4 mt-2">
-                        {item.details.map((impactItem, i) => (
-                          <div
-                            key={i}
-                            className="text-center p-3 rounded-lg bg-slate-100 dark:bg-slate-700/50"
-                          >
-                            <div className="mx-auto h-8 w-8 text-brand-blue dark:text-brand-gold flex items-center justify-center">
-                              {impactItem.icon}
-                            </div>
-                            <p className="text-xl font-bold text-brand-blue-dark dark:text-brand-gold-light">
-                              {impactItem.stat}
-                            </p>
-                            <p className="text-xs text-gray-500 dark:text-gray-400">
-                              {impactItem.label}
-                            </p>
-                          </div>
-                        ))}
+                    {/* CENTRAL NODE (Icon) */}
+                    <div className="absolute left-8 lg:left-1/2 transform -translate-x-1/2 z-20 flex items-center justify-center">
+                      <div className="relative flex items-center justify-center">
+                        {/* Solid Circle */}
+                        <div className="relative w-12 h-12 bg-white dark:bg-slate-900 border-4 border-brand-blue dark:border-brand-gold rounded-full flex items-center justify-center text-brand-blue dark:text-brand-gold shadow-lg">
+                          {React.cloneElement(item.icon, { size: 20 })}
+                        </div>
                       </div>
-                    ) : (
-                      <ul className="space-y-2 list-disc list-inside text-gray-600 dark:text-gray-400">
-                        {item.details.map((detail, i) => (
-                          <li key={i}>{detail}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                    </div>
+
+                    {/* CONTENT CARD */}
+                    <div className="w-full lg:w-5/12 pl-20 lg:pl-0">
+                      <div
+                        className={`relative group p-6 bg-white dark:bg-slate-800 rounded-xl transition-all duration-300 transform shadow-md
+                          ${
+                            isEven
+                              ? "border-r-4 border-brand-blue dark:border-brand-gold" // Even (Left Side): Border on Right
+                              : "border-l-4 border-brand-blue dark:border-brand-gold" // Odd (Right Side): Border on Left
+                          }`}
+                      >
+                        {/* Large Background Year (Watermark style) */}
+                        <span className="absolute top-2 right-4 text-6xl font-black text-gray-100 dark:text-gray-700/30 -z-0 select-none opacity-50">
+                          {item.year}
+                        </span>
+
+                        <div className="relative z-10">
+                          <span className="inline-block px-3 py-1 mb-3 text-xs font-bold tracking-wider text-white uppercase bg-brand-blue dark:bg-brand-gold rounded-full">
+                            {item.year}
+                          </span>
+
+                          <h3 className="text-xl font-bold text-brand-blue-dark dark:text-gray-100 mb-3">
+                            {item.title}
+                          </h3>
+
+                          {item.type === "impact" ? (
+                            <div className="grid grid-cols-2 gap-3 mt-4">
+                              {item.details.map((impactItem, i) => (
+                                <div
+                                  key={i}
+                                  className="flex flex-col items-center justify-center p-2 bg-slate-50 dark:bg-slate-700 rounded-lg text-center"
+                                >
+                                  <span className="text-brand-blue dark:text-brand-gold mb-1">
+                                    {React.cloneElement(impactItem.icon, {
+                                      size: 18,
+                                    })}
+                                  </span>
+                                  <span className="font-bold text-gray-800 dark:text-gray-200">
+                                    {impactItem.stat}
+                                  </span>
+                                  <span className="text-[10px] uppercase text-gray-500">
+                                    {impactItem.label}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <ul className="space-y-2">
+                              {item.details.map((detail, i) => (
+                                <li
+                                  key={i}
+                                  className="flex items-start text-sm text-gray-600 dark:text-gray-300"
+                                >
+                                  {detail}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
-        </motion.section>
+        </div>
 
         {/* Vision & Mission Section */}
         <motion.section
@@ -354,7 +411,7 @@ const AboutUsPage = () => {
           </div>
         </motion.section>
 
-        {/* Team Section */}
+        {/* --- TEAM SECTION WITH EXPANDABLE CARDS --- */}
         <motion.section
           variants={stagger}
           initial="initial"
@@ -376,23 +433,81 @@ const AboutUsPage = () => {
             mission. Their unwavering commitment and servant hearts drive our
             efforts to make a positive impact.
           </motion.p>
+
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {teamMembers.map((member, index) => (
-              <motion.div
-                key={index}
-                variants={fadeInUp}
-                className="p-6 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300"
-              >
-                <img
-                  className="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-brand-gold"
-                  alt={member.name}
-                  src={member.image}
-                />
-                <h4 className="text-xl font-semibold text-brand-blue dark:text-brand-gold">
-                  {member.name}
-                </h4>
-              </motion.div>
-            ))}
+            {teamMembers.map((member, index) => {
+              const isExpanded = expandedIndex === index;
+
+              return (
+                <motion.div
+                  key={index}
+                  variants={fadeInUp}
+                  // Logic: If expanded, remove 'group' so hover effects don't interfere
+                  className={`relative w-full overflow-hidden rounded-xl shadow-lg transition-all duration-300 ${
+                    isExpanded ? "h-[400px]" : "h-[400px] group cursor-default"
+                  }`}
+                >
+                  {/* Background Image */}
+                  <img
+                    className={`h-full w-full object-cover transition-transform duration-500 ${
+                      // Only zoom on hover if NOT expanded
+                      !isExpanded ? "group-hover:scale-110" : "scale-100"
+                    }`}
+                    src={member.image}
+                    alt={member.name}
+                  />
+
+                  {/* Overlay Card (Blue Box) */}
+                  <div
+                    className={`absolute bottom-0 left-0 right-0 px-5 py-4 text-left transition-all duration-500 ease-in-out bg-gradient-to-r from-brand-blue to-brand-blue-dark 
+                    ${
+                      isExpanded
+                        ? "h-full overflow-y-auto bg-gradient-to-r from-brand-blue to-brand-blue-dark" // Expanded: Full height + Scroll
+                        : "h-24 group-hover:h-3/5 overflow-hidden" // Default: Partial height
+                    }`}
+                  >
+                    {/* Header (Name & Role) */}
+                    <div className="mb-2 shrink-0">
+                      <h4 className="text-lg font-bold text-white">
+                        {member.name}
+                      </h4>
+                      <p className="text-sm font-medium text-sky-100">
+                        {member.designation || "Member / Volunteer"}
+                      </p>
+                    </div>
+
+                    {/* Bio Content */}
+                    <div
+                      className={`transition-opacity duration-500 ${
+                        isExpanded
+                          ? "opacity-100" // Always visible if expanded
+                          : "opacity-0 group-hover:opacity-100 delay-100" // Fade in on hover
+                      }`}
+                    >
+                      <p
+                        className={`mb-4 text-sm text-white ${
+                          // If expanded, show full text. If not, clamp it.
+                          isExpanded ? "" : "line-clamp-3"
+                        }`}
+                      >
+                        {member.bio}
+                      </p>
+
+                      {/* Interactive Button */}
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleToggle(index);
+                        }}
+                        className="cursor-pointer text-sm font-semibold text-white underline decoration-sky-200 underline-offset-4 hover:text-sky-100 focus:outline-none"
+                      >
+                        {isExpanded ? "Show Less" : "Read More"}
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.section>
       </div>

@@ -1,13 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Heart, Users, MessageCircle } from "lucide-react";
+import { ArrowRight, Heart, Users, MessageCircle, Quote } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { ImageSlider } from "@/components/ui/ImageSlider";
 
+// --- Animation Variants ---
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
   animate: { opacity: 1, y: 0 },
@@ -22,8 +22,47 @@ const stagger = {
   },
 };
 
+// --- Testimonial Data ---
+const testimonials = [
+  {
+    name: "Sarah M.",
+    role: "Community Member",
+    image: "https://images.unsplash.com/photo-1684262855344-b9da453a7934",
+    quote:
+      "Finding this mission has been a true blessing. The warmth and genuine care I've experienced here have renewed my faith and given me a spiritual family that supports me through every season of life.",
+  },
+  {
+    name: "John B.",
+    role: "Volunteer",
+    image: "https://images.unsplash.com/photo-1623880840102-7df0a9f3545b",
+    quote:
+      "Volunteering with the outreach programs has been incredibly rewarding. It's inspiring to see the positive impact we make together in the community, one small act of kindness at a time.",
+  },
+  {
+    name: "John B.",
+    role: "Volunteer",
+    image: "https://images.unsplash.com/photo-1623880840102-7df0a9f3545b",
+    quote:
+      "Volunteering with the outreach programs has been incredibly rewarding. It's inspiring to see the positive impact we make together in the community, one small act of kindness at a time.",
+  },
+  {
+    name: "John B.",
+    role: "Volunteer",
+    image: "https://images.unsplash.com/photo-1623880840102-7df0a9f3545b",
+    quote:
+      "Volunteering with the outreach programs has been incredibly rewarding. It's inspiring to see the positive impact we make together in the community, one small act of kindness at a time.",
+  },
+];
+
 const HomePage = () => {
   const { toast } = useToast();
+
+  // State to track which testimonial card is fully expanded
+  const [expandedTestimonialId, setExpandedTestimonialId] = useState(null);
+
+  const handleTestimonialToggle = (index) => {
+    setExpandedTestimonialId(expandedTestimonialId === index ? null : index);
+  };
 
   const handleNewsletterSubmit = (e) => {
     e.preventDefault();
@@ -47,6 +86,7 @@ const HomePage = () => {
     <div className="bg-brand-background dark:bg-slate-900 text-brand-text dark:text-gray-200">
       {/* Hero Section */}
       <ImageSlider />
+
       <motion.section
         className="relative py-20 md:py-32 bg-gradient-to-br from-brand-blue via-brand-blue-light to-brand-gold-light text-white text-center overflow-hidden"
         initial={{ opacity: 0 }}
@@ -96,7 +136,7 @@ const HomePage = () => {
               className="bg-brand-gold hover:bg-brand-gold-dark text-brand-blue-dark font-semibold text-lg px-8 py-3 rounded-full shadow-lg transform hover:scale-105 transition-transform duration-300"
               asChild
             >
-              <Link to="/about">
+              <Link to="/join-us">
                 Join Us <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
@@ -105,7 +145,7 @@ const HomePage = () => {
         <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-t from-brand-background dark:from-slate-900 to-transparent"></div>
       </motion.section>
 
-      {/* About Us Snippet */}
+      {/* 2. About Us Snippet */}
       <motion.section
         variants={stagger}
         initial="initial"
@@ -140,7 +180,7 @@ const HomePage = () => {
         </div>
       </motion.section>
 
-      {/* Key Pillars Section */}
+      {/* 3. Key Pillars Section */}
       <section className="py-16 md:py-24 bg-gray-100 dark:bg-slate-800">
         <div className="container mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-bold text-brand-blue-dark dark:text-brand-gold-light text-center mb-12">
@@ -154,7 +194,7 @@ const HomePage = () => {
             className="grid md:grid-cols-3 gap-8"
           >
             <motion.div variants={fadeInUp}>
-              <Card className="text-center  duration-300 bg-white dark:bg-slate-700">
+              <Card className="text-center duration-300 bg-white dark:bg-slate-700 h-full">
                 <CardHeader>
                   <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-brand-gold to-brand-gold-light text-white mb-4">
                     <Heart size={32} />
@@ -172,7 +212,7 @@ const HomePage = () => {
               </Card>
             </motion.div>
             <motion.div variants={fadeInUp}>
-              <Card className="text-center duration-300 bg-white dark:bg-slate-700">
+              <Card className="text-center duration-300 bg-white dark:bg-slate-700 h-full">
                 <CardHeader>
                   <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-brand-blue to-brand-blue-light text-white mb-4">
                     <Users size={32} />
@@ -190,7 +230,7 @@ const HomePage = () => {
               </Card>
             </motion.div>
             <motion.div variants={fadeInUp}>
-              <Card className="text-center duration-300 bg-white dark:bg-slate-700">
+              <Card className="text-center duration-300 bg-white dark:bg-slate-700 h-full">
                 <CardHeader>
                   <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-green-500 to-green-400 text-white mb-4">
                     <MessageCircle size={32} />
@@ -211,124 +251,110 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-16 md:py-24">
+      {/* 4. Testimonials Section (Slide Up Cards - Distinct Gold Theme) */}
+      <section className="py-16 md:py-24 bg-brand-background dark:bg-slate-900">
         <div className="container mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-brand-blue-dark dark:text-brand-gold-light text-center mb-12">
-            Voices of Our Community
-          </h2>
-          <motion.div
-            variants={stagger}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            className="grid md:grid-cols-1 lg:grid-cols-2 gap-8"
-          >
-            <motion.div variants={fadeInUp}>
-              <Card className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg glassmorphism">
-                <CardContent>
-                  <div className="flex items-center mb-4">
-                    <img
-                      className="w-16 h-16 rounded-full mr-4 border-2 border-brand-gold"
-                      alt="Testimonial from Sarah M."
-                      src="https://images.unsplash.com/photo-1684262855344-b9da453a7934"
-                    />
-                    <div>
-                      <h4 className="font-semibold text-lg text-brand-blue-dark dark:text-brand-gold-light">
-                        Sarah M.
-                      </h4>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">
-                        Community Member
-                      </p>
-                    </div>
-                  </div>
-                  <p className="text-gray-700 dark:text-gray-300 italic">
-                    "Finding this mission has been a true blessing. The warmth
-                    and genuine care I've experienced here have renewed my faith
-                    and given me a spiritual family."
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-            <motion.div variants={fadeInUp}>
-              <Card className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg glassmorphism">
-                <CardContent>
-                  <div className="flex items-center mb-4">
-                    <img
-                      className="w-16 h-16 rounded-full mr-4 border-2 border-brand-blue"
-                      alt="Testimonial from John B."
-                      src="https://images.unsplash.com/photo-1623880840102-7df0a9f3545b"
-                    />
-                    <div>
-                      <h4 className="font-semibold text-lg text-brand-blue-dark dark:text-brand-gold-light">
-                        John B.
-                      </h4>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">
-                        Volunteer
-                      </p>
-                    </div>
-                  </div>
-                  <p className="text-gray-700 dark:text-gray-300 italic">
-                    "Volunteering with the outreach programs has been incredibly
-                    rewarding. It's inspiring to see the positive impact we make
-                    together in the community."
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Newsletter Signup Section */}
-      {/* <section className="py-16 md:py-24 bg-gradient-to-r from-brand-blue-light to-brand-gold-light">
-        <div className="container mx-auto px-6 text-center">
           <motion.h2
             variants={fadeInUp}
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-bold text-white mb-6"
+            className="text-3xl md:text-4xl font-bold text-brand-blue-dark dark:text-brand-gold-light text-center mb-12"
           >
-            Stay Connected
+            Voices of Our Community
           </motion.h2>
-          <motion.p
-            variants={fadeInUp}
+
+          <motion.div
+            variants={stagger}
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-lg text-white max-w-xl mx-auto mb-8"
+            className="grid md:grid-cols-1 lg:grid-cols-4 gap-8"
           >
-            Subscribe to our newsletter to receive updates on events,
-            ministries, and inspiring messages.
-          </motion.p>
-          <motion.form
-            variants={fadeInUp}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            onSubmit={handleNewsletterSubmit}
-            className="max-w-lg mx-auto flex flex-col sm:flex-row gap-4"
-          >
-            <Input
-              type="email"
-              name="email"
-              placeholder="Enter your email address"
-              className="flex-grow bg-white/80 placeholder-gray-600 text-brand-text focus:ring-brand-gold"
-              required
-            />
-            <Button
-              type="submit"
-              size="lg"
-              className="bg-brand-blue-dark hover:bg-brand-blue text-white font-semibold"
-            >
-              Subscribe
-            </Button>
-          </motion.form>
+            {testimonials.map((item, index) => {
+              const isExpanded = expandedTestimonialId === index;
+
+              return (
+                <motion.div
+                  key={index}
+                  variants={fadeInUp}
+                  className={`group relative w-full overflow-hidden rounded-2xl shadow-xl cursor-default transition-all duration-500
+                  ${isExpanded ? "h-[350px]" : "h-[350px]"}`}
+                >
+                  {/* Background Image */}
+                  <img
+                    className={`h-full w-full object-cover object-top transition-transform duration-700 
+                    ${!isExpanded ? "group-hover:scale-105" : "scale-100"}`}
+                    src={item.image}
+                    alt={item.name}
+                  />
+
+                  {/* Dark Overlay (Fades out when expanded) */}
+                  <div
+                    className={`absolute inset-0 bg-black/20 transition-opacity duration-300 ${
+                      isExpanded ? "opacity-0" : "opacity-100"
+                    }`}
+                  ></div>
+
+                  {/* Slide-Up Content Card (Amber/Gold Theme) */}
+                  <div
+                    className={`absolute bottom-0 left-0 right-0 px-6 py-6 text-left transition-all duration-500 ease-in-out bg-amber-500 dark:bg-amber-600
+                    ${
+                      isExpanded
+                        ? "h-full overflow-y-auto" // Expanded: Full height
+                        : "h-28 group-hover:h-2/3 overflow-hidden" // Default: Partial height
+                    }`}
+                  >
+                    {/* Background Decoration Icon */}
+                    <Quote
+                      className="absolute top-4 right-4 text-amber-300/30 rotate-12"
+                      size={80}
+                    />
+
+                    {/* Header: Name & Role */}
+                    <div className="relative z-10 mb-3 border-b border-amber-400/50 pb-3">
+                      <h4 className="text-xl font-bold text-white tracking-tight">
+                        {item.name}
+                      </h4>
+                      <p className="text-sm font-semibold text-amber-100 uppercase tracking-wider">
+                        {item.role}
+                      </p>
+                    </div>
+
+                    {/* Quote Content */}
+                    <div
+                      className={`relative z-10 transition-opacity duration-500 ${
+                        isExpanded
+                          ? "opacity-100"
+                          : "opacity-0 group-hover:opacity-100 delay-75"
+                      }`}
+                    >
+                      <p
+                        className={`text-sm text-white italic ${
+                          isExpanded ? "" : "line-clamp-3"
+                        }`}
+                      >
+                        "{item.quote}"
+                      </p>
+
+                      {/* Toggle Button */}
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleTestimonialToggle(index);
+                        }}
+                        className="mt-4 inline-block text-xs font-bold text-white bg-black/20 px-4 py-2 rounded-full hover:bg-black/40 transition-colors uppercase tracking-widest focus:outline-none"
+                      >
+                        {isExpanded ? "Close" : "Read Full Story"}
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
         </div>
-      </section> */}
+      </section>
     </div>
   );
 };

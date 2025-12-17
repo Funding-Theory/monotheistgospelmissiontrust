@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Card,
   CardTitle,
@@ -8,7 +8,10 @@ import {
 } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { Input } from "@/components/ui/input"; // Ensure you have this
+import { Label } from "@/components/ui/label"; // Ensure you have this
+import { Textarea } from "@/components/ui/textarea"; // Ensure you have this
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Heart,
   Users,
@@ -19,10 +22,14 @@ import {
   Star,
   Award,
   BookOpen,
-  CheckCircle, // Added for new section
-  Rocket, // Added for new CTA button
+  CheckCircle,
+  Rocket,
+  X, // Added for closing the modal
+  Send, // Added for submit button
+  ChevronDown, // Added for select
 } from "lucide-react";
 
+// --- DATA ---
 const reasons = [
   {
     title: "Impact That Matters",
@@ -82,6 +89,7 @@ const benefits = [
   },
 ];
 
+// --- ANIMATION VARIANTS ---
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.9 },
   visible: (i) => ({
@@ -107,9 +115,187 @@ const sectionVariants = {
   },
 };
 
-const WhyJoinUsPage = () => {
+const modalVariants = {
+  hidden: { opacity: 0, scale: 0.95, y: 20 },
+  visible: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.3 } },
+  exit: { opacity: 0, scale: 0.95, y: 20, transition: { duration: 0.2 } },
+};
+
+// --- MODAL COMPONENT ---
+const VolunteerModal = ({ isOpen, onClose }) => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Handle form submission logic here
+    alert("Application Submitted! We will contact you soon.");
+    onClose();
+  };
+
   return (
-    <div className="bg-brand-background dark:bg-slate-900 py-12 md:py-20">
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+          />
+
+          {/* Modal Content */}
+          <motion.div
+            variants={modalVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="relative w-full max-w-lg bg-white dark:bg-slate-800 rounded-xl shadow-2xl overflow-hidden"
+          >
+            {/* Close Button */}
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors z-10"
+            >
+              <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
+            </button>
+
+            <div className="p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+              <h2 className="text-2xl font-bold text-brand-blue-dark dark:text-brand-gold mb-2">
+                Join the Squad 🚀
+              </h2>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+                Fill out the details below and let's start making a difference.
+              </p>
+
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Name */}
+                <div>
+                  <Label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                  >
+                    Name
+                  </Label>
+                  <Input
+                    type="text"
+                    id="name"
+                    required
+                    className="w-full bg-gray-50 dark:bg-slate-700 border-gray-300 dark:border-slate-600 focus:ring-brand-gold focus:border-brand-gold"
+                  />
+                </div>
+
+                {/* Email */}
+                <div>
+                  <Label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                  >
+                    Email Address
+                  </Label>
+                  <Input
+                    type="email"
+                    id="email"
+                    required
+                    className="w-full bg-gray-50 dark:bg-slate-700 border-gray-300 dark:border-slate-600 focus:ring-brand-gold focus:border-brand-gold"
+                  />
+                </div>
+
+                {/* Phone */}
+                <div>
+                  <Label
+                    htmlFor="phone"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                  >
+                    Phone
+                  </Label>
+                  <Input
+                    type="tel"
+                    id="phone"
+                    required
+                    className="w-full bg-gray-50 dark:bg-slate-700 border-gray-300 dark:border-slate-600 focus:ring-brand-gold focus:border-brand-gold"
+                  />
+                </div>
+
+                {/* Where to Volunteer Dropdown */}
+                <div>
+                  <Label
+                    htmlFor="area"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                  >
+                    Where do you want to volunteer?
+                  </Label>
+                  <div className="relative">
+                    <select
+                      id="area"
+                      required
+                      className="w-full appearance-none bg-gray-50 dark:bg-slate-700 border border-gray-300 dark:border-slate-600 text-gray-900 dark:text-gray-300 text-sm rounded-lg focus:ring-brand-gold focus:border-brand-gold block p-2.5 pr-8"
+                      defaultValue=""
+                    >
+                      <option value="" disabled>
+                        Select an area of interest
+                      </option>
+                      <option value="Teaching & Education">
+                        Teaching & Education
+                      </option>
+                      <option value="Environment & Clean-up">
+                        Environment & Clean-up
+                      </option>
+                      <option value="Animal Rescue">Animal Rescue</option>
+                      <option value="Event Planning">
+                        Event Planning & Fundraising
+                      </option>
+                      <option value="Social Media & Tech">
+                        Social Media & Tech
+                      </option>
+                    </select>
+                    <ChevronDown className="h-5 w-5 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500" />
+                  </div>
+                </div>
+
+                {/* Experience Textarea */}
+                <div>
+                  <Label
+                    htmlFor="experience"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+                  >
+                    Tell us about your previous volunteer experience
+                  </Label>
+                  <Textarea
+                    id="experience"
+                    rows={3}
+                    placeholder="It's okay if you don't have any yet!"
+                    className="w-full bg-gray-50 dark:bg-slate-700 border-gray-300 dark:border-slate-600 focus:ring-brand-gold focus:border-brand-gold"
+                  />
+                </div>
+
+                {/* Submit Button */}
+                <Button
+                  type="submit"
+                  className="w-full bg-brand-gold hover:bg-brand-gold-dark text-brand-blue-dark font-semibold py-3 text-lg"
+                >
+                  Submit Application <Send className="ml-2 h-5 w-5" />
+                </Button>
+              </form>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+// --- MAIN PAGE COMPONENT ---
+const WhyJoinUsPage = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  return (
+    <div className="bg-brand-background dark:bg-slate-900 py-12 md:py-20 relative">
+      {/* Modal Injection */}
+      <VolunteerModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
+
       <div className="container mx-auto px-6">
         {/* Header Section */}
         <motion.div
@@ -244,20 +430,20 @@ const WhyJoinUsPage = () => {
             <p className="text-xl font-bold text-white">
               📢 This is your moment. Your voice matters. Your actions matter.
             </p>
-            <Link to="/contact">
-              <Button
-                size="lg"
-                className="mt-6 bg-brand-gold hover:bg-brand-gold-dark text-brand-blue-dark font-bold px-8 py-3 transform hover:scale-105 transition-transform"
-              >
-                Join the Youth Volunteer Squad
-                <Rocket className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+
+            {/* TRIGGER THE MODAL ON CLICK */}
+            <Button
+              onClick={() => setIsModalOpen(true)}
+              size="lg"
+              className="mt-6 bg-brand-gold hover:bg-brand-gold-dark text-brand-blue-dark font-bold px-8 py-3 transform hover:scale-105 transition-transform"
+            >
+              Join the Youth Volunteer Squad
+              <Rocket className="ml-2 h-5 w-5" />
+            </Button>
           </div>
         </motion.div>
 
         {/* What You'll Get Section */}
-        {/* This section can be kept or removed depending on if it's redundant */}
         <motion.div
           variants={sectionVariants}
           initial="hidden"

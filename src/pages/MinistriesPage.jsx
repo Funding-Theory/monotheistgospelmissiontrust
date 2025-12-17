@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import ChurchCard from "@/components/ui/churchCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import {
@@ -198,6 +199,10 @@ const MinistriesPage = () => {
               </Card>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-8">
+          <ChurchCard link="/church" image="/images/church/church.jpg" />
         </div>
       </div>
     </div>

@@ -1,4 +1,6 @@
 import React from "react";
+import { Link, NavLink } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import {
@@ -9,6 +11,7 @@ import {
   Wrench,
   PawPrint,
   BadgeCheck,
+  Gift,
 } from "lucide-react";
 
 const causesData = [
@@ -131,7 +134,7 @@ const MinistriesPage = () => {
               viewport={{ once: true, amount: 0.3 }}
               className="h-full"
             >
-              <Card className="flex flex-col h-full bg-white dark:bg-slate-800 shadow-lg hover:shadow-2xl transition-all duration-300 ease-in-out transform hover:-translate-y-1 overflow-hidden group">
+              <Card className="flex flex-col h-full bg-white dark:bg-slate-800 border-2 transition-all duration-300 ease-in-out transform overflow-hidden group">
                 <div className="relative h-48 overflow-hidden">
                   <img
                     // ✨ UPDATED LINE ✨
@@ -178,6 +181,19 @@ const MinistriesPage = () => {
                       "{cause.whyItMatters}"
                     </p>
                   </div>
+
+                  <Button
+                    asChild
+                    variant="default"
+                    className="w-full bg-brand-gold hover:bg-brand-gold-dark text-brand-blue-dark font-semibold mt-4"
+                  >
+                    <Link
+                      to="/donate#donate-form"
+                      className="flex items-center justify-center"
+                    >
+                      <Gift className="h-5 w-5 mr-2" /> Donate
+                    </Link>
+                  </Button>
                 </CardContent>
               </Card>
             </motion.div>

@@ -218,7 +218,6 @@ const ContactUsPage = () => {
                     <option value="" disabled>
                       Please select an option
                     </option>
-                    <option value="Volunteer">Volunteer</option>
                     <option value="Donate">Donate</option>
                     <option value="Partner">Partner</option>
                     <option value="General Query">General Query</option>

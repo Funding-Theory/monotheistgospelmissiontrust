@@ -1,4 +1,6 @@
 import React from "react";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -91,6 +93,19 @@ const whySupportMatters = [
 const DonatePage = () => {
   const { toast } = useToast();
 
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace("#", "");
+      const element = document.getElementById(id);
+
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }, [location]);
+
   const handleDonation = (amount) => {
     toast({
       title: "Redirecting to Payment",
@@ -158,7 +173,7 @@ const DonatePage = () => {
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
               >
-                <Card className="flex flex-col h-full bg-white dark:bg-slate-800 shadow-lg hover:shadow-2xl transition-shadow duration-300 rounded-lg group">
+                <Card className="flex flex-col h-full bg-white dark:bg-slate-800 duration-300 rounded-lg group">
                   <CardHeader className="flex flex-row items-center gap-4">
                     <div className="p-3 bg-brand-blue/10 dark:bg-brand-gold/10 rounded-full text-brand-blue dark:text-brand-gold">
                       {item.icon}

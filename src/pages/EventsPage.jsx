@@ -141,7 +141,7 @@ const WhyJoinUsPage = () => {
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
               >
-                <Card className="h-full bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg group hover:-translate-y-1">
+                <Card className="h-full bg-white dark:bg-slate-800 border-2 transition-all duration-300 rounded-lg group ">
                   <CardHeader className="text-center pb-3">
                     <div className="mx-auto mb-4 p-3 bg-brand-blue/10 dark:bg-brand-gold/10 rounded-full w-fit group-hover:scale-110 transition-transform duration-300">
                       <IconComponent
@@ -286,16 +286,18 @@ const WhyJoinUsPage = () => {
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
               >
-                <Card className="text-center h-full bg-white dark:bg-slate-800 shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg group hover:-translate-y-1">
-                  <CardHeader>
-                    <div className="mx-auto mb-3 p-3 bg-brand-gold/10 dark:bg-brand-gold/20 rounded-full w-fit group-hover:scale-110 transition-transform duration-300">
-                      <IconComponent size={28} className="text-brand-gold" />
-                    </div>
-                    <CardTitle className="text-lg text-brand-blue-dark dark:text-brand-gold">
-                      {benefit.title}
-                    </CardTitle>
-                  </CardHeader>
-                </Card>
+                <Link to="/gallery">
+                  <Card className="text-center h-full bg-white dark:bg-slate-800 transition-all duration-300 rounded-lg group cursor-pointer">
+                    <CardHeader>
+                      <div className="mx-auto mb-3 p-3 bg-brand-gold/10 dark:bg-brand-gold/20 rounded-full w-fit group-hover:scale-110 transition-transform duration-300">
+                        <IconComponent size={28} className="text-brand-gold" />
+                      </div>
+                      <CardTitle className="text-lg text-brand-blue-dark dark:text-brand-gold">
+                        {benefit.title}
+                      </CardTitle>
+                    </CardHeader>
+                  </Card>
+                </Link>
               </motion.div>
             );
           })}

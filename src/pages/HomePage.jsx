@@ -345,7 +345,7 @@ const HomePage = () => {
                         }}
                         className="mt-4 inline-block text-xs font-bold text-white bg-black/20 px-4 py-2 rounded-full hover:bg-black/40 transition-colors uppercase tracking-widest focus:outline-none"
                       >
-                        {isExpanded ? "Close" : "Read Full Story"}
+                        {isExpanded ? "Close" : "Read Testimonial"}
                       </button>
                     </div>
                   </div>

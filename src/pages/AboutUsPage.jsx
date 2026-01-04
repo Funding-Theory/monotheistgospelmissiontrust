@@ -146,6 +146,12 @@ const teamMembers = [
     bio: "Founder, advocate, and social activist, Pastor George Tomes has been serving the community for over two decades. Known for his heart of gold, he has dedicated his life to helping the old, the unsupported, and the forgotten. His love for children and his passion for justice make him not just a leader but a true servant of humanity.",
   },
   {
+    name: "Vejay George",
+    image: "/images/team/5.webp",
+    designation: "Vice President",
+    bio: "Vejay George brings over two decades of experience dedicated to faith-led social service and community development. With a background in management and social work, he has been actively associated with Caritas India and the Archdiocese of Delhi, where he has served as a Professional Social Coordinator and Consultant. He played a significant role in coordinating large-scale humanitarian responses, including the establishment and management of COVID care facilities in collaboration with the Government of NCT of Delhi. Guided by faith, compassion, and a commitment to human dignity, he continues to work for the empowerment and well-being of the poor, the vulnerable, and the marginalized through sustainable, community-centered initiatives.",
+  },
+  {
     name: "Aradhana Singh",
     image: "/images/team/1.webp",
     designation: "Secretary",
@@ -162,6 +168,51 @@ const teamMembers = [
     image: "/images/team/4.webp",
     designation: "Treasurer",
     bio: "Mohini brings warmth, faith, and an open heart to everything she does. Deeply connected with the community, she encourages others—especially the youth—to live with compassion and courage. Her steady presence and cheerful spirit make her a source of strength and positivity wherever she goes.",
+  },
+];
+
+const projects = [
+  {
+    title: "Project Umeed",
+    focus: "Education",
+    duration: "2008 – Present",
+    description:
+      "Focused on providing educational support to children and youth from underserved communities, Project Umeed works to break cycles of deprivation through learning, mentorship, and continuity.",
+  },
+  {
+    title: "Project Age Aasra",
+    focus: "Elderly Care",
+    duration: "2008 – Present",
+    description:
+      "Dedicated to the well-being of senior citizens, Age Aasra provides care, companionship, healthcare support, and dignity-driven engagement for elderly members of society.",
+  },
+  {
+    title: "Project Alvida",
+    focus: "Dignified Last Rites",
+    duration: "2008 – 2017",
+    description:
+      "Project Alvida ensured respectful funeral services for destitute and abandoned individuals, affirming dignity and humanity even in death.",
+  },
+  {
+    title: "Project Mahila Shakti",
+    focus: "Women & Girls",
+    duration: "2008 – 2022",
+    description:
+      "Empowering women and girls through awareness, education, and community engagement, Mahila Shakti focused on strengthening agency, resilience, and social participation.",
+  },
+  {
+    title: "Project Deaddiction",
+    focus: "Youth Rehabilitation",
+    duration: "2012 – Present",
+    description:
+      "This initiative supports teenagers affected by substance abuse, providing counseling, rehabilitation guidance, and pathways toward recovery and reintegration.",
+  },
+  {
+    title: "Project AA",
+    focus: "In association with Alcoholics Anonymous",
+    duration: "2012 – Present",
+    description:
+      "Conducted in collaboration with Alcoholics Anonymous, this program offers structured peer support and recovery pathways for individuals battling alcohol dependency.",
   },
 ];
 
@@ -227,6 +278,188 @@ const AboutUsPage = () => {
               society.
             </p>
           </motion.div>
+        </motion.section>
+
+        {/* Founder's legacy Section */}
+        <motion.section
+          variants={stagger}
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          className="grid md:grid-cols-2 gap-12 items-center mb-24"
+        >
+          <motion.div
+            variants={fadeInUp}
+            className="prose dark:prose-invert lg:prose-md max-w-none"
+          >
+            <h2 className="text-3xl font-semibold text-brand-blue dark:text-brand-gold mb-4">
+              Founder's Legacy and Continuity of Vision Founder's Vision
+            </h2>
+            <p align="justify">
+              <b>Rev. Mr. V. P. Scott</b> <br />
+              <i>
+                The Monotheist Gospel Mission Trust was conceived not as an
+                institution, but as a{" "}
+                <b>
+                  moral commitment to serve with dignity, justice, and
+                  accountability.
+                </b>
+              </i>
+              <br />
+              <br />
+              In 2008, <b>Rev. Mr. V. P. Scott</b> articulated a vision that was
+              both simple and uncompromising: faith must translate into action,
+              and service must begin with those whom society has rendered
+              invisible. For him, charity was never an end in itself. True
+              service, he believed, required presence, respect, and
+              consistency—standing with communities rather than operating above
+              them. <br />
+              The Mission began humbly, under a temporary shamiana in a
+              neglected part of Old Delhi, without infrastructure or
+              institutional support. Yet, these modest beginnings were
+              deliberate. Mr. Scott believed that humility in origin safeguards
+              integrity in growth. Early interventions focused on slum
+              development, education and awareness for children, youth, and
+              women, and compassionate engagement with the elderly and
+              abandoned. These were not sporadic acts of goodwill, but the
+              foundation of a value-driven approach to social transformation.
+              <br />
+              Mr. Scott consistently emphasized that growth should never dilute
+              conscience. Accountability to people mattered more than
+              recognition from institutions. Documentation, transparency, and
+              continuity were seen not as administrative requirements, but as
+              ethical obligations. Until his passing in 2020, he remained deeply
+              invested in ensuring that the Mission would outlive individuals
+              and personalities, sustained instead by principle and purpose.{" "}
+              <br />
+              His vision was clear:{" "}
+              <b>
+                serve without discrimination, grow without losing humility, and
+                remain answerable to the very people the Mission exists to
+                serve.
+              </b>
+            </p>
+          </motion.div>
+          <motion.div variants={fadeInUp}>
+            <img
+              className="rounded-lg shadow-2xl w-full h-auto object-cover"
+              alt="Diverse group of people smiling and interacting"
+              src="/images/aboutus/1.webp"
+            />
+          </motion.div>
+        </motion.section>
+
+        {/* Managing Trustee’s Note Section */}
+        <motion.section
+          variants={stagger}
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          className="grid md:grid-cols-2 gap-12 items-center mb-24"
+        >
+          <motion.div variants={fadeInUp}>
+            <img
+              className="rounded-lg shadow-2xl w-full h-auto object-cover"
+              alt="Community service and leadership in action"
+              src="/images/aboutus/2.webp"
+            />
+          </motion.div>
+
+          <motion.div
+            variants={fadeInUp}
+            className="prose dark:prose-invert lg:prose-md max-w-none"
+          >
+            <h2 className="text-3xl font-semibold text-brand-blue dark:text-brand-gold mb-4">
+              Managing Trustee’s Note
+            </h2>
+            <p align="justify">
+              <b>Rev. George Tomes</b>
+              <br />
+              <i>
+                Stewardship is not about changing a vision—it is about
+                protecting it from erosion.
+              </i>
+              <br />
+              <br />
+              When <b>Rev. George Tomes</b> assumed responsibility for the
+              Monotheist Gospel Mission Trust, the task before him was not
+              reinvention, but continuity. Entrusted with the founder’s thought
+              and mandate, his role was to ensure that what began with
+              conviction would endure through structure, discipline, and
+              thoughtful governance.
+              <br />
+              Drawing from the Mission’s humble beginnings, Rev. Tomes focused
+              on institutionalizing its founding values. Formal registration,
+              permanent infrastructure, transparent documentation, and
+              structured program implementation were introduced—not to alter the
+              Mission’s direction, but to safeguard its original intent. Growth
+              was approached as a responsibility, not an ambition.
+              <br />
+              Under his management, MGM expanded its reach while remaining
+              anchored to the same communities and concerns that defined its
+              early years. Education, healthcare, community development, and
+              care for the elderly continued to receive focused attention,
+              delivered with the same ethos of dignity-driven service.
+              <br />
+              This continuity was most visible during the COVID-19 pandemic,
+              when MGM ensured uninterrupted food, medical support, and human
+              care for the vulnerable—acting precisely in the spirit in which
+              the Mission was founded.
+              <br />
+              Today, Rev. Tomes’ leadership reflects a quiet but firm
+              commitment:{" "}
+              <b>
+                to serve exactly what the founder served, to stand exactly where
+                the Mission began, and to ensure that growth never comes at the
+                cost of conscience.
+              </b>
+              <br />
+              The Mission moves forward—but its compass remains unchanged.
+            </p>
+          </motion.div>
+        </motion.section>
+
+        {/* Our Work Section */}
+        <motion.section
+          variants={stagger}
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          className="mb-24"
+        >
+          <motion.div variants={fadeInUp} className="mb-12 text-center">
+            <h2 className="text-3xl font-semibold text-brand-blue dark:text-brand-gold mb-4">
+              Our Work
+            </h2>
+            <p className="max-w-3xl mx-auto text-gray-600 dark:text-gray-300">
+              Our initiatives are rooted in long-term engagement with
+              communities, addressing education, health, dignity,
+              rehabilitation, and care across different stages of life.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {projects.map((project, index) => (
+              <motion.div
+                key={project.title}
+                variants={fadeInUp}
+                custom={index}
+                className="rounded-xl border border-grey-200 p-6 bg-white dark:bg-gray-900"
+              >
+                <h3 className="text-xl font-semibold text-brand-blue dark:text-brand-gold mb-2">
+                  {project.title}
+                </h3>
+
+                <p className="text-sm text-gray-500">{project.focus}</p>
+
+                <p className="text-sm text-gray-500 mb-3">{project.duration}</p>
+
+                <p className="text-gray-700 dark:text-gray-300" align="justify">
+                  {project.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
         </motion.section>
 
         {/* Journey Timeline Section */}
@@ -434,7 +667,7 @@ const AboutUsPage = () => {
             efforts to make a positive impact.
           </motion.p>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
             {teamMembers.map((member, index) => {
               const isExpanded = expandedIndex === index;
 

@@ -194,7 +194,7 @@ const projects = [
       "Project Alvida ensured respectful funeral services for destitute and abandoned individuals, affirming dignity and humanity even in death.",
   },
   {
-    title: "Project Mahila Shakti",
+    title: "Project Mahila Sevika",
     focus: "Women & Girls",
     duration: "2008 – 2022",
     description:
@@ -259,7 +259,7 @@ const AboutUsPage = () => {
             <img
               className="rounded-lg shadow-2xl w-full h-auto object-cover max-h-[600px]"
               alt="Diverse group of people smiling and interacting"
-              src="/images/14.jpg"
+              src="/images/banner/1.webp"
             />
           </motion.div>
           <motion.div
@@ -286,7 +286,7 @@ const AboutUsPage = () => {
           initial="initial"
           whileInView="animate"
           viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-12 items-center mb-24"
+          className="grid lg:grid-cols-2 gap-12 items-center mb-24"
         >
           <motion.div
             variants={fadeInUp}
@@ -295,6 +295,15 @@ const AboutUsPage = () => {
             <h2 className="text-3xl font-semibold text-brand-blue dark:text-brand-gold mb-4">
               Founder's Legacy and Continuity of Vision Founder's Vision
             </h2>
+
+            <motion.div variants={fadeInUp} className="lg:hidden">
+              <img
+                className="rounded-lg shadow-2xl w-full h-auto object-cover"
+                alt="Diverse group of people smiling and interacting"
+                src="/images/aboutus/1.webp"
+              />
+            </motion.div>
+
             <p align="justify">
               <b>Rev. Mr. V. P. Scott</b> <br />
               <i>
@@ -340,7 +349,7 @@ const AboutUsPage = () => {
               </b>
             </p>
           </motion.div>
-          <motion.div variants={fadeInUp}>
+          <motion.div variants={fadeInUp} className="hidden lg:block">
             <img
               className="rounded-lg shadow-2xl w-full h-auto object-cover"
               alt="Diverse group of people smiling and interacting"
@@ -355,11 +364,11 @@ const AboutUsPage = () => {
           initial="initial"
           whileInView="animate"
           viewport={{ once: true }}
-          className="grid md:grid-cols-2 gap-12 items-center mb-24"
+          className="grid lg:grid-cols-2 gap-12 items-center mb-24"
         >
-          <motion.div variants={fadeInUp}>
+          <motion.div variants={fadeInUp} className="hidden lg:block">
             <img
-              className="rounded-lg shadow-2xl w-full h-auto object-cover"
+              className="rounded-lg shadow-2xl w-full h-auto object-cover max-h-[600px]"
               alt="Community service and leadership in action"
               src="/images/aboutus/2.webp"
             />
@@ -372,6 +381,15 @@ const AboutUsPage = () => {
             <h2 className="text-3xl font-semibold text-brand-blue dark:text-brand-gold mb-4">
               Managing Trustee’s Note
             </h2>
+
+            <motion.div variants={fadeInUp} className="lg:hidden">
+              <img
+                className="rounded-lg shadow-2xl w-full h-auto object-cover max-h-[600px]"
+                alt="Community service and leadership in action"
+                src="/images/aboutus/2.webp"
+              />
+            </motion.div>
+
             <p align="justify">
               <b>Rev. George Tomes</b>
               <br />

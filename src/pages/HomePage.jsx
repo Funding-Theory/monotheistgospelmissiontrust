@@ -252,7 +252,7 @@ const HomePage = () => {
       </section>
 
       {/* 4. Testimonials Section (Slide Up Cards - Distinct Gold Theme) */}
-      <section className="py-16 md:py-24 bg-brand-background dark:bg-slate-900">
+      {/* <section className="py-16 md:py-24 bg-brand-background dark:bg-slate-900">
         <div className="container mx-auto px-6">
           <motion.h2
             variants={fadeInUp}
@@ -281,7 +281,6 @@ const HomePage = () => {
                   className={`group relative w-full overflow-hidden rounded-2xl shadow-xl cursor-default transition-all duration-500
                   ${isExpanded ? "h-[350px]" : "h-[350px]"}`}
                 >
-                  {/* Background Image */}
                   <img
                     className={`h-full w-full object-cover object-top transition-transform duration-700 
                     ${!isExpanded ? "group-hover:scale-105" : "scale-100"}`}
@@ -289,14 +288,12 @@ const HomePage = () => {
                     alt={item.name}
                   />
 
-                  {/* Dark Overlay (Fades out when expanded) */}
                   <div
                     className={`absolute inset-0 bg-black/20 transition-opacity duration-300 ${
                       isExpanded ? "opacity-0" : "opacity-100"
                     }`}
                   ></div>
 
-                  {/* Slide-Up Content Card (Amber/Gold Theme) */}
                   <div
                     className={`absolute bottom-0 left-0 right-0 px-6 py-6 text-left transition-all duration-500 ease-in-out bg-amber-500 dark:bg-amber-600
                     ${
@@ -305,13 +302,11 @@ const HomePage = () => {
                         : "h-28 group-hover:h-2/3 overflow-hidden" // Default: Partial height
                     }`}
                   >
-                    {/* Background Decoration Icon */}
                     <Quote
                       className="absolute top-4 right-4 text-amber-300/30 rotate-12"
                       size={80}
                     />
 
-                    {/* Header: Name & Role */}
                     <div className="relative z-10 mb-3 border-b border-amber-400/50 pb-3">
                       <h4 className="text-xl font-bold text-white tracking-tight">
                         {item.name}
@@ -321,7 +316,6 @@ const HomePage = () => {
                       </p>
                     </div>
 
-                    {/* Quote Content */}
                     <div
                       className={`relative z-10 transition-opacity duration-500 ${
                         isExpanded
@@ -337,7 +331,6 @@ const HomePage = () => {
                         "{item.quote}"
                       </p>
 
-                      {/* Toggle Button */}
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
@@ -354,7 +347,7 @@ const HomePage = () => {
             })}
           </motion.div>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 };

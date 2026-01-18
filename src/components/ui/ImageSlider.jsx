@@ -5,7 +5,9 @@ import { ChevronLeft, ChevronRight, Circle } from "lucide-react";
 
 const slides = [
   { img: "images/banner/3.webp" },
-  { img: "images/banner/1.webp" },
+  ...Array.from({ length: 38 }, (_, i) => ({
+    img: `images/banner/${i + 1}-banner.webp`,
+  })),
   { img: "images/banner/2.webp" },
 ];
 

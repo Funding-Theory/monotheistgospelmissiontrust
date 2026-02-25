@@ -103,23 +103,23 @@ const Footer = () => {
             </h4>
             <div className="flex space-x-4 mb-4">
               <a
-                href="https://www.facebook.com/baptisttrinity/ "
+                href="https://www.facebook.com/share/17jw3yBKRg/"
                 className="hover:text-brand-gold transition-colors"
               >
                 <Facebook size={24} />
               </a>
               <a
-                href="https://www.instagram.com/baptisttrinitychurch/"
+                href="https://www.instagram.com/mgmission_?brid=133ekIogxhOsnoFE5P0poA#"
                 className="hover:text-brand-gold transition-colors"
               >
                 <Instagram size={24} />
               </a>
-              <a
+              {/* <a
                 href="https://youtube.com/@btc-family25"
                 className="hover:text-brand-gold transition-colors"
               >
                 <Youtube size={24} />
-              </a>
+              </a> */}
             </div>
             <div className="space-y-2 text-sm">
               <p className="flex items-center">
@@ -141,7 +141,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div>
+          {/* <div>
             <h4 className="text-lg font-semibold mb-4 text-brand-gold">
               Newsletter
             </h4>
@@ -166,7 +166,7 @@ const Footer = () => {
                 Subscribe
               </Button>
             </form>
-          </div>
+          </div> */}
         </div>
 
         <div className="border-t border-gray-700 pt-8 text-center text-sm text-gray-400">

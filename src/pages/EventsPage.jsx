@@ -29,6 +29,12 @@ import {
   ChevronDown, // Added for select
 } from "lucide-react";
 
+const fadeInUp = {
+  initial: { opacity: 0, y: 50 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, ease: "easeOut" },
+};
+
 // --- DATA ---
 const reasons = [
   {
@@ -313,6 +319,65 @@ const WhyJoinUsPage = () => {
             actively transforming lives and communities.
           </p>
         </motion.div>
+
+        {/* Note Section */}
+        <motion.section
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          className="grid lg:grid-cols-2 gap-12 items-center mb-24"
+        >
+          <motion.div variants={fadeInUp} className="hidden lg:block">
+            <img
+              className="rounded-lg shadow-2xl w-full h-auto object-cover max-h-[600px]"
+              alt="Community service and leadership in action"
+              src="/images/aboutus/3.webp"
+            />
+          </motion.div>
+
+          <motion.div
+            variants={fadeInUp}
+            className="prose dark:prose-invert lg:prose-md max-w-none"
+          >
+            <h2 className="text-3xl font-semibold text-brand-blue dark:text-brand-gold mb-4">
+              From the Desk of the Rt. Rev. Ravi Noris:
+            </h2>
+
+            <motion.div variants={fadeInUp} className="lg:hidden">
+              <img
+                className="rounded-lg shadow-2xl w-full h-auto object-cover max-h-[600px]"
+                alt="Community service and leadership in action"
+                src="/images/aboutus/3.webp"
+              />
+            </motion.div>
+
+            <p align="justify">
+              <i>
+                "Our mission has a clear horizon, but to reach it, we require a
+                foundation built on collective strength. I am calling upon your
+                unwavering support today.”
+              </i>
+              <br />
+              In his role as our Spiritual Guide, the Rt. Rev. Ravi Noris
+              emphasizes that no great work is done in isolation. He asks for
+              your steadfast support—not only in action but in spirit. By
+              standing together with a shared purpose, he envisions the
+              foundation ascending to new heights, transforming our shared
+              values into a powerful force for global good.
+              <br />
+              The Rt. Rev. Ravi Noris serves as the Spiritual Guide for the MGM
+              Foundation providing an ethical and reflective foundation for our
+              humanitarian efforts. With decades of leadership experience, he
+              bridges the gap between practical action and spiritual resilience,
+              ensuring that our team stays inspired and our mission stays true
+              to the universal values of human dignity and love. Partner with Us
+              in Spirit and Service Under the stewardship of the Rt. Rev. Ravi
+              Noris, the MGM Foundation is entering a season of unprecedented
+              growth. As our Spiritual Guide, he invites you to move from being
+              a spectator to a partner in our mission.
+            </p>
+          </motion.div>
+        </motion.section>
 
         {/* Reasons Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">

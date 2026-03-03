@@ -16,23 +16,32 @@ const generateImageSet = ({ basePath, count, altPrefix }) =>
   }));
 
 const galleryConfig = [
-  { title: "Community Events", path: "set1", count: 50 },
-  { title: "Community Events2", path: "set2", count: 8 },
-  { title: "Community Events3", path: "set3", count: 124 },
-  { title: "Community Events4", path: "set4", count: 11 },
-  { title: "Community Events5", path: "set5", count: 7 },
-  { title: "Community Events6", path: "set6", count: 94 },
-  { title: "Community Events7", path: "set7", count: 18 },
-  { title: "Community Events8", path: "set8", count: 10 },
+  { title: "Community Events", path: "set1", images:[1,2,6,8,21,26,27,32,33,35,37,38,39,40,43,44,45,46,49,50] },
+  { title: "Community Events2", path: "set2", images:[1,2,3,4,7]},
+  { title: "Community Events3", path: "set3", images:[5,20,22,24,46,47,50,51,53,65,75,76,78,86,88,93,97]},
+  { title: "Community Events4", path: "set4", images:[1,2,3,5,8,10,11] },
+  { title: "Community Events5", path: "set5", images:[1,2,3,4,5,6,7] },
+  { title: "Community Events6", path: "set6", images:[3,1,2,4,5,6,8,10,11,12,13,17,19,21,22,26,28,37,40,42,43,46,47,50,55,60,70,65,73,75,79,80,87,90,94] },
+  { title: "Community Events7", path: "set7", images:[1,4,8,9,10,11,12,13,14,15,16,18] },
+  { title: "Community Events8", path: "set8", images:[1,2,3,5,8,9] },
 ];
 
 const galleryImages = galleryConfig.map((section) => ({
   title: section.title,
-  images: generateImageSet({
-    basePath: `/images/gallery/${section.path}`,
-    count: section.count,
-    altPrefix: section.title,
-  }),
+  images: section.images ? 
+    // Use custom image IDs
+    section.images.map(id => ({
+      id,
+      src: `/images/gallery/${section.path}/${id}.webp`,
+      thumbnail: `/images/gallery/${section.path}/${id}-thumb.webp`,
+      alt: `${section.title} ${id}`,
+    })) :
+    // Use sequential count (for other sets)
+    generateImageSet({
+      basePath: `/images/gallery/${section.path}`,
+      count: section.count,
+      altPrefix: section.title,
+    }),
 }));
 
 // Optimized image component with intersection observer
@@ -108,6 +117,15 @@ const LazyImage = ({ thumbnail, alt, onClick, index }) => {
 const PhotoGalleryPage = () => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [expandedSections, setExpandedSections] = useState({});
+
+  // Toggle function for show more/less
+  const toggleSection = (sectionIndex) => {
+    setExpandedSections(prev => ({
+      ...prev,
+      [sectionIndex]: !prev[sectionIndex]
+    }));
+  };
 
   // Flatten all images for lightbox - use FULL SIZE images
   const allSlides = galleryImages.flatMap((section) =>
@@ -150,28 +168,62 @@ const PhotoGalleryPage = () => {
         </motion.div>
 
         {/* Gallery Sections */}
-        {galleryImages.map((section, sectionIndex) => (
-          <section key={section.title} className="mb-16">
-            {section.title && (
-              <h2 className="text-2xl md:text-3xl font-semibold text-brand-blue-dark dark:text-brand-gold-light mb-6">
-                {section.title}
-              </h2>
-            )}
+        {galleryImages.map((section, sectionIndex) => {
+          const isExpanded = expandedSections[sectionIndex];
+          const displayCount = isExpanded ? section.images.length : 4;
+          const imagesToShow = section.images.slice(0, displayCount);
+          
+          return (
+            <section key={section.title} className="mb-16">
+              {section.title && (
+                <h2 className="text-2xl md:text-3xl font-semibold text-brand-blue-dark dark:text-brand-gold-light mb-6">
+                  {section.title}
+                </h2>
+              )}
 
-            {/* Images Grid - Using THUMBNAILS */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-              {section.images.map((image, imageIndex) => (
-                <LazyImage
-                  key={image.id}
-                  thumbnail={image.thumbnail} // Use thumbnail
-                  alt={image.alt}
-                  index={imageIndex}
-                  onClick={() => openLightbox(sectionIndex, imageIndex)}
-                />
-              ))}
-            </div>
-          </section>
-        ))}
+              {/* Images Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                {imagesToShow.map((image, imageIndex) => (
+                  <LazyImage
+                    key={image.id}
+                    thumbnail={image.thumbnail}
+                    alt={image.alt}
+                    index={imageIndex}
+                    onClick={() => openLightbox(sectionIndex, imageIndex)}
+                  />
+                ))}
+              </div>
+
+              {/* Show More Button */}
+              {section.images.length > 4 && !isExpanded && (
+                <div className="mt-6 text-center">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => toggleSection(sectionIndex)}
+                    className="px-6 py-2 bg-brand-blue-dark dark:bg-brand-gold-light text-white dark:text-brand-blue-dark rounded-lg font-medium hover:bg-opacity-90 transition-all duration-200"
+                  >
+                    Show More ({section.images.length - 4} more)
+                  </motion.button>
+                </div>
+              )}
+
+              {/* Show Less Button */}
+              {isExpanded && (
+                <div className="mt-6 text-center">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => toggleSection(sectionIndex)}
+                    className="px-6 py-2 bg-gray-500 text-white rounded-lg font-medium hover:bg-gray-600 transition-all duration-200"
+                  >
+                    Show Less
+                  </motion.button>
+                </div>
+              )}
+            </section>
+          );
+        })}
       </div>
 
       {/* Lightbox with FULL SIZE images and navigation */}

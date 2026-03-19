@@ -21,7 +21,7 @@ const galleryConfig = [
   { title: "Community Events3", path: "set3", images:[5,20,22,24,46,47,50,51,53,65,75,76,78,86,88,93,97]},
   { title: "Community Events4", path: "set4", images:[1,2,3,5,8,10,11] },
   { title: "Community Events5", path: "set5", images:[1,2,3,4,5,6,7] },
-  { title: "Community Events6", path: "set6", images:[3,1,2,4,5,6,8,10,11,12,13,17,19,21,22,26,28,37,40,42,43,46,47,50,55,60,70,65,73,75,79,80,87,90,94] },
+  { title: "Community Events6", path: "set6", images:[3,1,2,4,5,12,21,22,26,28,37,43,46,47,50,70,90,94] },
   { title: "Community Events7", path: "set7", images:[1,4,8,9,10,11,12,13,14,15,16,18] },
   { title: "Community Events8", path: "set8", images:[1,2,3,5,8,9] },
 ];

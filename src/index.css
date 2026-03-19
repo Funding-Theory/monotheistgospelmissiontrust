@@ -178,3 +178,6 @@
 .embla__text--visible {
     opacity: 1;
 }
+.active-nav-link {
+  scroll-behavior: smooth;
+}

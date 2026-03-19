@@ -4,11 +4,19 @@ import React, { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Circle } from "lucide-react";
 
 const slides = [
-  { img: "images/banner/3.webp" },
-  ...Array.from({ length: 38 }, (_, i) => ({
-    img: `images/banner/${i + 1}-banner.webp`,
-  })),
-  { img: "images/banner/2.webp" },
+  { img: "images/home_banner/2.webp" },
+  { img: "images/home_banner/1.webp" },
+  { img: "images/home_banner/4.webp" },
+  { img: "images/home_banner/11.webp" },
+  { img: "images/home_banner/10.webp" },
+  { img: "images/home_banner/28.webp" }, 
+  { img: "images/home_banner/30.webp" }, 
+  { img: "images/home_banner/16.webp" }, 
+  { img: "images/home_banner/17.webp" }, 
+  { img: "images/home_banner/14.webp" },  
+  { img: "images/home_banner/23.webp" },  
+  { img: "images/home_banner/37.webp" }
+
 ];
 
 export function ImageSlider() {
@@ -94,11 +102,10 @@ export function ImageSlider() {
           <button
             key={index}
             onClick={() => scrollTo(index)}
-            className={`transition-all duration-300 ${
-              index === selectedIndex
+            className={`transition-all duration-300 ${index === selectedIndex
                 ? "w-8 bg-brand-gold" // Active dot (wider)
                 : "w-2 bg-white/50 hover:bg-white" // Inactive dot
-            } h-2 rounded-full`}
+              } h-2 rounded-full`}
             aria-label={`Go to slide ${index + 1}`}
           />
         ))}

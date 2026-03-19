@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Heart, Users, MessageCircle, Quote } from "lucide-react";
+import { ArrowRight, Heart, Users, MessageCircle, Quote, Cross, HeartIcon, GiftIcon } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { ImageSlider } from "@/components/ui/ImageSlider";
 
@@ -108,7 +108,7 @@ const HomePage = () => {
               stiffness: 120,
             }}
           >
-            Welcome to MGM Foundation
+            Transforming Lives Through Faith & Compassion.
           </motion.h1>
           <motion.p
             className="text-lg md:text-2xl mb-8 max-w-3xl mx-auto"
@@ -120,9 +120,9 @@ const HomePage = () => {
               stiffness: 120,
             }}
           >
-            Spreading faith, hope, and love through action and community.
+            MGM Trust is a community-driven mission dedicated to spreading the Gospel and providing holistic social welfare to the marginalized.
           </motion.p>
-          <motion.div
+          <motion.div className="flex flex-col md:flex-row gap-4 justify-center"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{
@@ -136,8 +136,18 @@ const HomePage = () => {
               className="bg-brand-gold hover:bg-brand-gold-dark text-brand-blue-dark font-semibold text-lg px-8 py-3 rounded-full shadow-lg transform hover:scale-105 transition-transform duration-300"
               asChild
             >
-              <Link to="/join-us">
-                Join Us <ArrowRight className="ml-2 h-5 w-5" />
+              <Link to="/donate">
+                Support Our Mission <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+
+            <Button
+              size="lg"
+              className="bg-brand-gold hover:bg-brand-gold-dark text-brand-blue-dark font-semibold text-lg px-8 py-3 rounded-full shadow-lg transform hover:scale-105 transition-transform duration-300"
+              asChild
+            >
+              <Link to="/church">
+                Visit Our Church <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
           </motion.div>
@@ -194,46 +204,48 @@ const HomePage = () => {
             className="grid md:grid-cols-3 gap-8"
           >
             <motion.div variants={fadeInUp}>
-              <Card className="text-center duration-300 bg-white dark:bg-slate-700 h-full">
+              <Card className="text-center duration-300 bg-white dark:bg-slate-700 h-full hover:-translate-y-2 hover:shadow-xl transition-all">
                 <CardHeader>
-                  <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-brand-gold to-brand-gold-light text-white mb-4">
-                    <Heart size={32} />
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-gold text-white transition-transform duration-300 group-hover:scale-110">
+                    <Cross size={34} />
                   </div>
                   <CardTitle className="text-brand-blue-dark dark:text-brand-gold">
-                    Faith & Worship
+                    Spiritual Growth
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 dark:text-gray-300">
-                    Deepening our connection with God through prayer, worship,
-                    and study of scripture.
+                <CardContent className="space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300 gap-2">
+                    Experience the transformative power of the Gospel at Baptist Trinity Church. Join our vibrant community for Christ-centered worship, deep scriptural teaching, and a welcoming environment for your spiritual journey.
                   </p>
+                  <Link to="/church"className="mt-4 inline-flex items-center text-brand-blue-dark font-semibold group hover:text-brand-gold transition-colors">
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
                 </CardContent>
               </Card>
             </motion.div>
             <motion.div variants={fadeInUp}>
-              <Card className="text-center duration-300 bg-white dark:bg-slate-700 h-full">
+              <Card className="text-center duration-300 bg-white dark:bg-slate-700 h-full hover:-translate-y-2 hover:shadow-xl transition-all">
                 <CardHeader>
                   <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-brand-blue to-brand-blue-light text-white mb-4">
-                    <Users size={32} />
+                    <HeartIcon size={34} />
                   </div>
                   <CardTitle className="text-brand-blue-dark dark:text-brand-gold">
-                    Community & Fellowship
+                    Social Welfare 
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600 dark:text-gray-300">
-                    Building a supportive and loving family in Christ, welcoming
-                    all with open arms.
+                    We are more than a congregation; we are a family dedicated to one another. From mentorship programs for youth to supporting our seniors, we ensure no one walks their path alone in our community.
                   </p>
                 </CardContent>
               </Card>
             </motion.div>
             <motion.div variants={fadeInUp}>
-              <Card className="text-center duration-300 bg-white dark:bg-slate-700 h-full">
+              <Card className="text-center duration-300 bg-white dark:bg-slate-700 h-full hover:-translate-y-2 hover:shadow-xl transition-all">
                 <CardHeader>
                   <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-gradient-to-br from-green-500 to-green-400 text-white mb-4">
-                    <MessageCircle size={32} />
+                    <GiftIcon size={34} />
                   </div>
                   <CardTitle className="text-brand-blue-dark dark:text-brand-gold">
                     Outreach & Service
@@ -241,9 +253,12 @@ const HomePage = () => {
                 </CardHeader>
                 <CardContent>
                   <p className="text-gray-600 dark:text-gray-300">
-                    Extending our hands and hearts to serve those in need,
-                    reflecting God's compassion.
+                    Our faith fuels our action. Through the MGM Trust, we provide essential aid, including food distribution, healthcare support, and emergency relief to underserved families, living out God's love through service.
                   </p>
+                  <Link to="/causes"className="mt-4 inline-flex items-center text-brand-blue-dark font-semibold group hover:text-brand-gold transition-colors">
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
                 </CardContent>
               </Card>
             </motion.div>

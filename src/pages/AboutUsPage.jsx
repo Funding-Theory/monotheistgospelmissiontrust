@@ -233,18 +233,35 @@ const AboutUsPage = () => {
       <div className="container mx-auto px-6">
         {/* Page Header */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
           className="text-center mb-20"
         >
-          <h1 className="text-4xl md:text-5xl font-bold text-brand-blue-dark dark:text-brand-gold-light mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-brand-blue-dark dark:text-brand-gold-light mb-6">
             About MGM Foundation
           </h1>
-          <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-3xl mx-auto">
-            Dedicated to sharing the eternal message of God's love, compassion,
-            and salvation with all people.
-          </p>
+
+          <div className="max-w-3xl mx-auto space-y-6 text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed">
+
+            <p>
+              Dedicated to sharing the eternal message of God's love, compassion, and salvation with all people.
+              The <span className="font-semibold text-brand-blue-dark dark:text-brand-gold-light">
+                Monotheist Gospel Mission (MGM) Trust
+              </span> was founded on a simple yet powerful conviction — that true faith is expressed through service to humanity.
+            </p>
+
+            <p>
+              With over a decade of experience in social work and community outreach, our leadership envisioned an
+              organization where spiritual nourishment and social welfare go hand in hand.
+            </p>
+
+            <p>
+              Today, MGM Foundation stands as a pillar of hope for the marginalized, combining the compassion of
+              <span className="font-semibold text-brand-blue-dark dark:text-brand-gold-light"> Baptist Trinity Church </span> with structured social initiatives that uplift communities and transform lives.
+            </p>
+
+          </div>
         </motion.div>
 
         {/* Our Foundation Section */}
@@ -513,9 +530,8 @@ const AboutUsPage = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.7, type: "spring", bounce: 0.3 }}
-                    className={`relative flex items-center lg:justify-between ${
-                      isEven ? "lg:flex-row-reverse" : "lg:flex-row"
-                    }`}
+                    className={`relative flex items-center lg:justify-between ${isEven ? "lg:flex-row-reverse" : "lg:flex-row"
+                      }`}
                   >
                     {/* SPACER for Desktop Alignment */}
                     <div className="hidden lg:block"></div>
@@ -534,10 +550,9 @@ const AboutUsPage = () => {
                     <div className="w-full lg:w-5/12 pl-20 lg:pl-0">
                       <div
                         className={`relative group p-6 bg-white dark:bg-slate-800 rounded-xl transition-all duration-300 transform shadow-md
-                          ${
-                            isEven
-                              ? "border-r-4 border-brand-blue dark:border-brand-gold" // Even (Left Side): Border on Right
-                              : "border-l-4 border-brand-blue dark:border-brand-gold" // Odd (Right Side): Border on Left
+                          ${isEven
+                            ? "border-r-4 border-brand-blue dark:border-brand-gold" // Even (Left Side): Border on Right
+                            : "border-l-4 border-brand-blue dark:border-brand-gold" // Odd (Right Side): Border on Left
                           }`}
                       >
                         {/* Large Background Year (Watermark style) */}
@@ -694,16 +709,15 @@ const AboutUsPage = () => {
                   key={index}
                   variants={fadeInUp}
                   // Logic: If expanded, remove 'group' so hover effects don't interfere
-                  className={`relative w-full overflow-hidden rounded-xl shadow-lg transition-all duration-300 ${
-                    isExpanded ? "h-[400px]" : "h-[400px] group cursor-default"
-                  }`}
+                  className={`relative w-full overflow-hidden rounded-xl shadow-lg transition-all duration-300 ${isExpanded ? "h-[400px]" : "h-[400px] group cursor-default"
+                    }`}
                 >
                   {/* Background Image */}
                   <img
                     className={`h-full w-full object-cover transition-transform duration-500 ${
                       // Only zoom on hover if NOT expanded
                       !isExpanded ? "group-hover:scale-110" : "scale-100"
-                    }`}
+                      }`}
                     src={member.image}
                     alt={member.name}
                   />
@@ -711,11 +725,10 @@ const AboutUsPage = () => {
                   {/* Overlay Card (Blue Box) */}
                   <div
                     className={`absolute bottom-0 left-0 right-0 px-5 py-4 text-left transition-all duration-500 ease-in-out bg-gradient-to-r from-brand-blue to-brand-blue-dark 
-                    ${
-                      isExpanded
+                    ${isExpanded
                         ? "h-full overflow-y-auto bg-gradient-to-r from-brand-blue to-brand-blue-dark" // Expanded: Full height + Scroll
                         : "h-24 group-hover:h-3/5 overflow-hidden" // Default: Partial height
-                    }`}
+                      }`}
                   >
                     {/* Header (Name & Role) */}
                     <div className="mb-2 shrink-0">
@@ -729,17 +742,16 @@ const AboutUsPage = () => {
 
                     {/* Bio Content */}
                     <div
-                      className={`transition-opacity duration-500 ${
-                        isExpanded
-                          ? "opacity-100" // Always visible if expanded
-                          : "opacity-0 group-hover:opacity-100 delay-100" // Fade in on hover
-                      }`}
+                      className={`transition-opacity duration-500 ${isExpanded
+                        ? "opacity-100" // Always visible if expanded
+                        : "opacity-0 group-hover:opacity-100 delay-100" // Fade in on hover
+                        }`}
                     >
                       <p
                         className={`mb-4 text-sm text-white ${
                           // If expanded, show full text. If not, clamp it.
                           isExpanded ? "" : "line-clamp-3"
-                        }`}
+                          }`}
                       >
                         {member.bio}
                       </p>
